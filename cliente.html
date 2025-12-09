@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sopa de Letras - Multijugador</title>
+    
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- ==================== PANTALLA DE CONFIGURACIÓN ==================== -->
+        <div id="setupScreen" class="setup-screen">
+            <h1>🎯 Sopa de Letras<br>Multijugador</h1>
+            <p>Modo secuencial - Cada jugador completa su tablero</p>
+            
+            <div class="player-input">
+                <input type="text" id="playerNameInput" placeholder="Nombre del jugador..." maxlength="20">
+                <button class="btn-secondary" onclick="addPlayer()">+ Agregar</button>
+            </div>
+            
+            <div class="player-list" id="playerList">
+                <p style="text-align: center; color: #999;">Agrega al menos 2 jugadores para comenzar</p>
+            </div>
+            
+            <button class="btn-primary" onclick="startTournament()" id="startBtn" disabled>
+                🚀 Iniciar Torneo
+            </button>
+        </div>
+
+        <!-- ==================== PANTALLA DE JUEGO ==================== -->
+        <div id="gameScreen" class="game-screen">
+            <div class="header">
+                <div class="header-top">
+                    <div class="player-info">
+                        <span id="currentPlayerName">Jugador</span>
+                        <span>Turno <span id="currentTurn">1</span>/<span id="totalPlayers">0</span></span>
+                    </div>
+                    <div class="timer">⏱️ <span id="timer">0.0</span>s</div>
+                </div>
+                <div id="message"></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <div class="board-container">
+                    <div class="board" id="board"></div>
+                    <div class="controls">
+                        <button class="btn btn-verify" onclick="checkWord()">✓ Verificar Palabra</button>
+                        <button class="btn btn-clear" onclick="clearSelection()">✗ Limpiar</button>
+                        <button class="btn btn-solve" onclick="toggleSolution()">👁️ Ver Solución</button>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <div class="words-panel">
+                        <h3>📝 Palabras (<span id="foundCount">0</span>/<span id="totalWords">0</span>)</h3>
+                        <div id="wordsList"></div>
+                    </div>
+
+                    <div class="players-panel">
+                        <h3>👥 Jugadores</h3>
+                        <div id="playersStatus"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PANTALLA DE RANKING ==================== -->
+        <div id="rankingScreen" class="ranking-screen">
+            <h1>🏆 Ranking Final</h1>
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th>Posición</th>
+                        <th>Jugador</th>
+                        <th>Tiempo</th>
+                        <th>Palabras</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingBody"></tbody>
+            </table>
+            <button class="btn-primary" onclick="location.reload()">
+                🔄 Nuevo Torneo
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript del Cliente -->
+    <script src="cliente.js"></script>
+</body>
+</html>

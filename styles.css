@@ -1,0 +1,623 @@
+/* styles.css - Estilos para Sopa de Letras Multijugador */
+
+/* ==================== RESET Y GENERALES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(190deg, #fdff77da 0%, #9c20c2ea 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==================== BOTONES GENERALES ==================== */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-primary:hover {
+    background: #55d39e;
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-secondary {
+    background: #4CAF50;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 8px;
+}
+
+.btn-secondary:hover {
+    background: #45a049;
+}
+
+.btn-verify {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-verify:hover {
+    background: #45a049;
+}
+
+.btn-clear {
+    background: #f44336;
+    color: white;
+}
+
+.btn-clear:hover {
+    background: #da190b;
+}
+
+.btn-solve {
+    background: #FF9800;
+    color: white;
+}
+
+.btn-solve:hover {
+    background: #e68900;
+}
+
+/* ==================== PANTALLA DE CONFIGURACIÓN ==================== */
+.setup-screen {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    margin: 100px auto;
+}
+
+.setup-screen h1 {
+    color: #667eea;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.setup-screen p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Input de jugadores */
+.player-input {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.player-input input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.player-input input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.player-input button {
+    padding: 12px 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.player-input button:hover {
+    background: #45a049;
+}
+
+/* Lista de jugadores */
+.player-list {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.player-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.player-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.player-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.player-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.player-item {
+    background: white;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.player-item:hover {
+    transform: translateX(5px);
+}
+
+.player-item button {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.player-item button:hover {
+    background: #da190b;
+}
+
+/* ==================== PANTALLA DE JUEGO ==================== */
+.game-screen {
+    display: none;
+}
+
+/* Header del juego */
+.header {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.player-info {
+    font-size: 24px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.player-info span:last-child {
+    color: #999;
+    font-size: 16px;
+    margin-left: 10px;
+}
+
+.timer {
+    font-size: 32px;
+    font-weight: bold;
+    color: #4CAF50;
+    font-family: 'Courier New', monospace;
+}
+
+/* Barra de progreso */
+.progress-bar {
+    background: #e0e0e0;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    height: 100%;
+    transition: width 0.5s ease;
+    border-radius: 5px;
+}
+
+/* Área de juego */
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 20px;
+}
+
+@media (max-width: 1200px) {
+    .game-area {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Contenedor del tablero */
+.board-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.board {
+    display: inline-block;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Tablero y celdas */
+.row {
+    display: flex;
+}
+
+.cell {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.cell:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+}
+
+.cell.selected {
+    background: #667eea;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.5);
+    z-index: 10;
+}
+
+.cell.solution {
+    background: #FFD700;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Controles del tablero */
+.controls {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Sidebar */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Panel de palabras */
+.words-panel,
+.players-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.words-panel h3,
+.players-panel h3 {
+    margin-bottom: 15px;
+    color: #667eea;
+    font-size: 1.2em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.word {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+}
+
+.word.found {
+    background: #4CAF50;
+    color: white;
+    text-decoration: line-through;
+    transform: scale(0.95);
+}
+
+.word.pending {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* Estado de jugadores */
+.player-status {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.player-status.active {
+    background: #667eea;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+    animation: activePlayer 2s infinite;
+}
+
+@keyframes activePlayer {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.player-status.completed {
+    background: #4CAF50;
+    color: white;
+}
+
+.player-status.waiting {
+    background: #f0f0f0;
+    color: #666;
+}
+
+/* Mensajes */
+.message {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border-left: 4px solid #17a2b8;
+}
+
+/* ==================== PANTALLA DE RANKING ==================== */
+.ranking-screen {
+    display: none;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    margin: 50px auto;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.ranking-screen h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.ranking-table th {
+    background: #667eea;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 1.1em;
+}
+
+.ranking-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.ranking-table tr {
+    transition: all 0.3s ease;
+}
+
+.ranking-table tbody tr:hover {
+    background: #f5f5f5;
+    transform: scale(1.01);
+}
+
+.medal {
+    font-size: 24px;
+}
+
+.rank-1 {
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe9a3 100%);
+    font-weight: bold;
+}
+
+.rank-2 {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    font-weight: bold;
+}
+
+.rank-3 {
+    background: linear-gradient(135deg, #fff5f0 0%, #ffd4c4 100%);
+    font-weight: bold;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .setup-screen,
+    .ranking-screen {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .setup-screen h1 {
+        font-size: 2em;
+    }
+
+    .header-top {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .game-area {
+        grid-template-columns: 1fr;
+    }
+
+    .cell {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .controls {
+        justify-content: center;
+    }
+
+    .ranking-table {
+        font-size: 14px;
+    }
+
+    .ranking-table th,
+    .ranking-table td {
+        padding: 10px;
+    }
+}
+
+/* ==================== UTILIDADES ==================== */
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.fadeIn {
+    animation: fadeIn 0.5s ease;
+}
+
+/* ==================== MEJORAS DE ACCESIBILIDAD ==================== */
+button:focus,
+input:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.cell:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 0;
+}
